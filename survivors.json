@@ -1,0 +1,10 @@
+[
+ {
+  "task": "count_primes",
+  "mutant": "def f(n):\n    if n < 3:\n        return 0\n    s = [True] * n\n    s[0] = s[1] = False\n    for i in range(2, int(n ** 0.5) + 2):\n        if s[i]:\n            for j in range(i * i, n, i):\n                s[j] = False\n    return sum(s)"
+ },
+ {
+  "task": "binary_search",
+  "mutant": "def f(xs, t):\n    lo, hi = (0, len(xs) - 1)\n    while lo <= hi:\n        m = (lo + hi) // 2\n        if xs[m] == t:\n            return m\n        if xs[m] <= t:\n            lo = m + 1\n        else:\n            hi = m - 1\n    return -1"
+ }
+]
