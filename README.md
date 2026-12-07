@@ -5,7 +5,7 @@ A small benchmark harness for **verifiers**, not models. It checks two things th
 1. **Discriminability.** 19 Python code tasks (hidden unit tests) and 20 math tasks (exact-answer check). Each reference solution is mutated one site at a time (comparison swaps, +/- swaps, constants +1, `not` removed); a good verifier must reject the mutants. Math verifier must accept equivalent forms (`400`, `800/2`) and reject near misses.
 2. **Contamination.** Every task is checked for verbatim overlap (8-token n-grams) with a reference corpus (the Python standard library, 26,606 files), and a canary string is provided for published task files. The detector is tested by planting real stdlib functions as fake tasks.
 
-No LLM is called: this measures the evaluation machinery. Plug a model in by passing its generated `f` to `verify_code`.
+The core benchmark calls no LLM: it measures the evaluation machinery. `model_eval.py` (below) runs a real model through the same verifiers.
 
 Run: `python -m vbench.run` (about 90 s, writes `RESULTS.md` and `survivors.json`), then `pytest`.
 
@@ -19,3 +19,14 @@ Run: `python -m vbench.run` (about 90 s, writes `RESULTS.md` and `survivors.json
 
 ## Limits
 Small task set; mutants are syntactic, so they under-represent subtle logic bugs; the corpus is the stdlib only, so leakage into web-scale training data is not covered; rewritten or paraphrased tasks evade n-gram overlap.
+
+## Running a model (trajectory logging)
+```
+python -m vbench.model_eval --model qwen2.5:7b --attempts 3 --out runs/qwen.jsonl   # needs a local Ollama server
+python -m vbench.report runs/qwen.jsonl runs/qwen.html
+python -m vbench.a11y_check runs/qwen.html
+```
+Every attempt is logged as one JSON record: prompt, raw output, extracted code or answer, verifier verdict, a failure-mode label (`no_code_block`, `syntax_error`, `runtime_error`, `timeout`, `wrong_answer`, `unparseable_answer`) and latency. The summary reports pass rates with 95% Wilson intervals, because 39 tasks give wide intervals. The harness is tested with scripted fake models (perfect, wrong, malformed, hanging); **no real-model results are included yet**.
+
+## Accessible report
+`vbench/report.py` renders runs as a self-contained HTML page: landmarks, one h1 and ordered headings, skip link, captioned tables with scoped headers, status written as text rather than colour alone, text contrast of at least 4.5:1, visible keyboard focus, native `<details>` for long outputs. `a11y_check.py` runs static checks (lang, title, headings, landmarks, tables, alt text, contrast maths). `a11y_axe.py` runs axe-core (WCAG 2.0/2.1/2.2 A and AA rules) in headless Chrome and a 320 px reflow check; on a sample report it found 0 violations across 30 passed rules and no horizontal scrolling. Automated tools find only part of the issues, so screen-reader testing is still needed.

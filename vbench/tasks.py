@@ -67,3 +67,28 @@ MATH = {
  "m19":("Area of a triangle with sides 13, 14, 15",Fraction(84)),
  "m20":("Number of primes below 50",Fraction(15)),
 }
+
+
+# natural-language specs shown to a model (the function must be named f)
+DESC = {
+ "run_length_encode": "f(s): run-length encode string s as each character followed by its run count, e.g. 'aaabcc' -> 'a3b1c2'. Empty string -> ''.",
+ "second_largest_distinct": "f(xs): return the second largest distinct value in list xs, or None if xs has fewer than two distinct values.",
+ "is_balanced": "f(s): return True if the brackets ()[]{} in s are balanced and properly nested; ignore all other characters.",
+ "merge_intervals": "f(iv): merge overlapping or touching intervals [a, b] (touching means a <= previous end). Return a sorted list of [a, b] lists.",
+ "gcd_list": "f(xs): return the greatest common divisor of all integers in xs; return 0 for an empty list.",
+ "rotate_right": "f(xs, k): return a new list with xs rotated right by k positions (k may exceed len(xs)); empty list -> [].",
+ "anagram_groups": "f(ws): group words that are anagrams; return a list of groups, each group sorted, and the groups sorted.",
+ "fib_mod": "f(n, m): return the n-th Fibonacci number (F0=0, F1=1) modulo m.",
+ "longest_common_prefix": "f(ws): return the longest common prefix of the strings in ws; '' for an empty list.",
+ "flatten": "f(x): flatten an arbitrarily nested list of lists into one flat list, preserving order.",
+ "count_primes": "f(n): return how many primes are strictly less than n.",
+ "binary_search": "f(xs, t): xs is sorted ascending; return the index of t, or -1 if absent.",
+ "max_subarray": "f(xs): return the maximum sum of a non-empty contiguous subarray of xs.",
+ "dedupe_keep_order": "f(xs): remove duplicates from xs, keeping the first occurrence of each item and the original order.",
+ "to_roman": "f(n): convert an integer 1..3999 to a standard Roman numeral string.",
+ "transpose": "f(m): transpose a matrix given as a list of lists; empty matrix -> [].",
+ "word_freq_top": "f(s, k): lower-case s, split on whitespace, count words; return the top k as [word, count] pairs sorted by count descending then word ascending.",
+ "pascal_row": "f(n): return row n of Pascal's triangle as a list (row 0 is [1]).",
+ "valid_ipv4": "f(s): return True if s is a dotted IPv4 address: exactly four parts, each an integer 0-255 with no leading zeros.",
+}
+assert set(DESC) == set(CODE)
