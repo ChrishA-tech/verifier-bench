@@ -12,19 +12,25 @@ try:
         if json.loads(json.dumps(f(*json.loads(json.dumps(args))))) != exp:
             print("FAIL"); sys.exit()
     print("PASS")
+except SyntaxError:
+    print("SYNTAX")
 except Exception:
-    print("FAIL")
+    print("ERROR")
 """
 
-def verify_code(src, tests, timeout=3.0):
-    """Run a candidate `f` against hidden tests in a subprocess; timeouts count as failure."""
+def verify_code_detail(src, tests, timeout=3.0):
+    """Return one of: pass, wrong_answer, syntax_error, runtime_error, timeout."""
     payload = json.dumps([src, [[list(a), e] for a, e in tests]])
     try:
         p = subprocess.run([sys.executable, "-I", "-c", _RUNNER], input=payload, capture_output=True,
                            text=True, timeout=timeout)
-        return p.stdout.strip() == "PASS"
+        return {"PASS": "pass", "FAIL": "wrong_answer", "SYNTAX": "syntax_error"}.get(p.stdout.strip(), "runtime_error")
     except subprocess.TimeoutExpired:
-        return False
+        return "timeout"
+
+def verify_code(src, tests, timeout=3.0):
+    """Run a candidate `f` against hidden tests in a subprocess; anything but a pass counts as failure."""
+    return verify_code_detail(src, tests, timeout) == "pass"
 
 def parse_answer(text):
     t = str(text).strip().replace(",", "")
