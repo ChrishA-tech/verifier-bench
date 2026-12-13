@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>vbench model run: responses</title><style>
+:root{--fg:#1a1a1a;--bg:#ffffff;--muted:#4a4a4a;--line:#767676;--ok:#0b5d1e;--bad:#9b1c1c;--link:#0b4fa8}
+*{box-sizing:border-box} body{font:16px/1.5 system-ui,sans-serif;color:var(--fg);background:var(--bg);margin:0}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:var(--link);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+header,main,footer{max-width:60rem;margin:0 auto;padding:1rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+caption{text-align:left;font-weight:700;padding:.5rem 0}
+th,td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}
+th{background:#f0f0f0}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+a{color:var(--link)} :focus-visible{outline:3px solid #000;outline-offset:2px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:.75rem;border:1px solid var(--line)}
+summary{cursor:pointer;padding:.25rem 0}
+.table-wrap{overflow-x:auto}
+@media (max-width:40rem){body{font-size:18px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to results</a>
+<header><h1>vbench model run: responses</h1><p>Each task is checked by a programmatic verifier. Intervals are 95% Wilson intervals; with this few tasks they are wide.</p></header>
+<main id="main"><h2>Summary</h2><div class="table-wrap"><table><caption>Pass rate by task type</caption><thead><tr><th scope="col">Task type</th><th scope="col">Attempts</th><th scope="col">Passed</th><th scope="col">Pass rate</th><th scope="col">95% interval</th></tr></thead><tbody>
+<tr><th scope="row">code</th><td>19</td><td>18</td><td>94.7%</td><td>75.4% to 99.1%</td></tr>
+<tr><th scope="row">math</th><td>20</td><td>6</td><td>30.0%</td><td>14.5% to 51.9%</td></tr>
+</tbody></table></div><h2>Failure modes</h2><div class="table-wrap"><table><caption>Failed attempts by cause</caption><thead><tr><th scope="col">Task type</th><th scope="col">Failure mode</th><th scope="col">Count</th></tr></thead><tbody>
+<tr><th scope="row">code</th><td>wrong_answer</td><td>1</td></tr>
+<tr><th scope="row">math</th><td>wrong_answer</td><td>14</td></tr>
+</tbody></table></div><h2>Attempts</h2>
+<details><summary>run_length_encode (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(s): run-length encode string s as each character followed by its run count, e.g. &#x27;aaabcc&#x27; -&gt; &#x27;a3b1c2&#x27;. Empty string -&gt; &#x27;&#x27;.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(s):
+    if not s:
+        return &#x27;&#x27;
+    
+    encoded = []
+    count = 1
+    for i in range(1, len(s) + 1):
+        if i &lt; len(s) and s[i] == s[i-1]:
+            count += 1
+        else:
+            encoded.append(f&quot;{s[i-1]}{count}&quot;)
+            count = 1
+    
+    return &#x27;&#x27;.join(encoded)
+```</pre></details>
+<details><summary>second_largest_distinct (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(xs): return the second largest distinct value in list xs, or None if xs has fewer than two distinct values.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(xs):
+    unique_values = set(xs)
+    if len(unique_values) &lt; 2:
+        return None
+    else:
+        return sorted(unique_values)[-2]
+```</pre></details>
+<details><summary>is_balanced (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(s): return True if the brackets ()[]{} in s are balanced and properly nested; ignore all other characters.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(s):
+    stack = []
+    mapping = {&quot;)&quot;: &quot;(&quot;, &quot;}&quot;: &quot;{&quot;, &quot;]&quot;: &quot;[&quot;}
+    
+    for char in s:
+        if char in mapping.values():
+            stack.append(char)
+        elif char in mapping.keys():
+            if not stack or stack.pop() != mapping[char]:
+                return False
+        else:
+            continue
+    
+    return not stack
+```</pre></details>
+<details><summary>merge_intervals (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(iv): merge overlapping or touching intervals [a, b] (touching means a &lt;= previous end). Return a sorted list of [a, b] lists.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(iv):
+    if not iv:
+        return []
+    
+    # Sort intervals based on their start time
+    iv.sort(key=lambda x: x[0])
+    
+    merged = [iv[0]]
+    
+    for current in iv[1:]:
+        last_merged_end = merged[-1][1]
+        
+        # Check if the current interval touches or merges with the last one in merged list
+        if current[0] &lt;= last_merged_end:
+            # Merge them by updating the end time of the last merged interval
+            merged[-1][1] = max(last_merged_end, current[1])
+        else:
+            # If they don&#x27;t merge, add the current interval to the result
+            merged.append(current)
+    
+    return merged
+```</pre></details>
+<details><summary>gcd_list (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(xs): return the greatest common divisor of all integers in xs; return 0 for an empty list.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+from math import gcd
+from typing import List
+
+def f(xs: List[int]) -&gt; int:
+    if not xs:
+        return 0
+    xgcd = xs[0]
+    for i in xs[1:]:
+        xgcd = gcd(xgcd, i)
+    return xgcd
+```</pre></details>
+<details><summary>rotate_right (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(xs, k): return a new list with xs rotated right by k positions (k may exceed len(xs)); empty list -&gt; [].
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(xs, k):
+    if not xs:
+        return []
+    k %= len(xs)
+    return xs[-k:] + xs[:-k]
+```</pre></details>
+<details><summary>anagram_groups (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(ws): group words that are anagrams; return a list of groups, each group sorted, and the groups sorted.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+from collections import defaultdict
+
+def f(ws):
+    anagram_groups = defaultdict(list)
+    
+    for word in ws:
+        # Sort the word to use it as a key
+        sorted_word = &#x27;&#x27;.join(sorted(word))
+        anagram_groups[sorted_word].append(word)
+    
+    # Return groups of anagrams, each group sorted and the groups sorted
+    return [sorted(group) for group in sorted(anagram_groups.values())]
+```</pre></details>
+<details><summary>fib_mod (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(n, m): return the n-th Fibonacci number (F0=0, F1=1) modulo m.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(n, m):
+    def fibonacci_modulo(n, m):
+        a, b = 0, 1
+        for _ in range(n):
+            a, b = b, (a + b) % m
+        return a
+    
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci_modulo(n, m)
+```
+```python</pre></details>
+<details><summary>longest_common_prefix (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(ws): return the longest common prefix of the strings in ws; &#x27;&#x27; for an empty list.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(ws):
+    if not ws:
+        return &#x27;&#x27;
+    prefix = ws[0]
+    for string in ws[1:]:
+        while string.find(prefix) != 0:
+            prefix = prefix[:-1]
+            if not prefix:
+                return &#x27;&#x27;
+    return prefix
+```</pre></details>
+<details><summary>flatten (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(x): flatten an arbitrarily nested list of lists into one flat list, preserving order.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(x):
+    &quot;&quot;&quot;
+    Flatten an arbitrarily nested list of lists into one flat list, preserving order.
+
+    :param x: An arbitrarily nested list of lists
+    :return: A flat list containing all elements from the nested list
+    &quot;&quot;&quot;
+    flat_list = []
+
+    def flatten(lst):
+        for item in lst:
+            if isinstance(item, list):
+                flatten(item)
+            else:
+                flat_list.append(item)
+
+    flatten(x)
+    return flat_list
+```</pre></details>
+<details><summary>count_primes (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(n): return how many primes are strictly less than n.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(n):
+    def is_prime(num):
+        if num &lt; 2:
+            return False
+        for i in range(2, int(num**0.5) + 1):
+            if num % i == 0:
+                return False
+        return True
+    
+    return sum(is_prime(i) for i in range(2, n))
+```</pre></details>
+<details><summary>binary_search (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(xs, t): xs is sorted ascending; return the index of t, or -1 if absent.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(xs, t):
+    left, right = 0, len(xs)
+    while left &lt; right:
+        mid = (left + right) // 2
+        if xs[mid] &lt; t:
+            left = mid + 1
+        else:
+            right = mid
+    return left if left &lt; len(xs) and xs[left] == t else -1
+```</pre></details>
+<details><summary>max_subarray (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(xs): return the maximum sum of a non-empty contiguous subarray of xs.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(xs):
+    if not xs:
+        raise ValueError(&quot;The input list cannot be empty&quot;)
+    
+    max_sum = current_sum = xs[0]
+    for x in xs[1:]:
+        current_sum = max(x, current_sum + x)
+        max_sum = max(max_sum, current_sum)
+    return max_sum
+```</pre></details>
+<details><summary>dedupe_keep_order (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(xs): remove duplicates from xs, keeping the first occurrence of each item and the original order.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(xs):
+    seen = set()
+    result = []
+    for x in xs:
+        if x not in seen:
+            seen.add(x)
+            result.append(x)
+    return result
+```</pre></details>
+<details><summary>to_roman (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(n): convert an integer 1..3999 to a standard Roman numeral string.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(n):
+    val = [
+        1000, 900, 500, 400,
+        100, 90, 50, 40,
+        10, 9, 5, 4, 1
+    ]
+    syms = [
+        &quot;M&quot;, &quot;CM&quot;, &quot;D&quot;, &quot;CD&quot;,
+        &quot;C&quot;, &quot;XC&quot;, &quot;L&quot;, &quot;XL&quot;,
+        &quot;X&quot;, &quot;IX&quot;, &quot;V&quot;, &quot;IV&quot;,
+        &quot;I&quot;
+    ]
+    roman_num = &#x27;&#x27;
+    i = 0
+    while n &gt; 0:
+        for _ in range(n // val[i]):
+            roman_num += syms[i]
+            n -= val[i]
+        i += 1
+    return roman_num
+```</pre></details>
+<details><summary>transpose (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(m): transpose a matrix given as a list of lists; empty matrix -&gt; [].
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(m):
+    if not m or not m[0]:
+        return []
+    return [list(row) for row in zip(*m)]
+```</pre></details>
+<details><summary>word_freq_top (code, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(s, k): lower-case s, split on whitespace, count words; return the top k as [word, count] pairs sorted by count descending then word ascending.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(s, k):
+    import re
+    from collections import Counter
+    
+    # Lower-case the string and split on whitespace
+    words = re.findall(r&#x27;\b\w+\b&#x27;, s.lower())
+    
+    # Count the occurrences of each word
+    word_counts = Counter(words)
+    
+    # Get the top k words sorted by count descending, then word ascending
+    top_k = word_counts.most_common(k)
+    
+    return top_k
+```</pre></details>
+<details><summary>pascal_row (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(n): return row n of Pascal&#x27;s triangle as a list (row 0 is [1]).
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(n):
+    &quot;&quot;&quot;
+    Returns row n of Pascal&#x27;s triangle as a list, where row 0 is [1].
+    
+    :param n: Row number of Pascal&#x27;s triangle
+    :type n: int
+    :return: List representing the nth row of Pascal&#x27;s triangle
+    :rtype: list
+    &quot;&quot;&quot;
+    if n == 0:
+        return [1]
+    row = [1]
+    for _ in range(n):
+        row = [x + y for x, y in zip([0] + row, row + [0])]
+    return row
+```</pre></details>
+<details><summary>valid_ipv4 (code, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Write a Python function named f that does the following.
+f(s): return True if s is a dotted IPv4 address: exactly four parts, each an integer 0-255 with no leading zeros.
+Reply with only one ```python code block containing the complete function.</pre><h3>Model output</h3><pre>```python
+def f(s):
+    parts = s.split(&#x27;.&#x27;)
+    if len(parts) != 4:
+        return False
+    for part in parts:
+        if not part.isdigit() or int(part) &lt; 0 or int(part) &gt; 255:
+            return False
+        if len(part) &gt; 1 and part.startswith(&#x27;0&#x27;):
+            return False
+    return True
+```</pre></details>
+<details><summary>m01 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Sum of the first 20 positive odd numbers
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>200</pre></details>
+<details><summary>m02 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Number of divisors of 360
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>8</pre></details>
+<details><summary>m03 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Value of 7^100 mod 13
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>3</pre></details>
+<details><summary>m04 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Probability two fair dice sum to 9
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>5/36</pre></details>
+<details><summary>m05 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Coefficient of x^3 in (1+x)^8
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>7</pre></details>
+<details><summary>m06 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Sum of 1/(k(k+1)) for k=1..99
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>\[
+\frac{99}{100}
+\]</pre></details>
+<details><summary>m07 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>GCD of 1071 and 462
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>3</pre></details>
+<details><summary>m08 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Number of ways to arrange the letters of LEVEL
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>5/12</pre></details>
+<details><summary>m09 (math, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Sum of interior angles (degrees) of a 12-gon
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>1800</pre></details>
+<details><summary>m10 (math, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Value of C(10,4)
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>210</pre></details>
+<details><summary>m11 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Expected value of one roll of a fair 8-sided die
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>5/2</pre></details>
+<details><summary>m12 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Largest prime factor of 2310
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>7</pre></details>
+<details><summary>m13 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Sum of the digits of 2^15
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>31</pre></details>
+<details><summary>m14 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Number of integers 1..100 divisible by 3 or 5
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>28</pre></details>
+<details><summary>m15 (math, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Value of 1+1/2+1/4+... (infinite)
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>2</pre></details>
+<details><summary>m16 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Remainder of 123456789 divided by 11
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>5/11</pre></details>
+<details><summary>m17 (math, attempt 1): <span class="bad">Failed: wrong_answer</span></summary><h3>Prompt</h3><pre>Number of diagonals of a decagon
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>55</pre></details>
+<details><summary>m18 (math, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Solve 3x-7=11 for x
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>x = 6</pre></details>
+<details><summary>m19 (math, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Area of a triangle with sides 13, 14, 15
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>84</pre></details>
+<details><summary>m20 (math, attempt 1): <span class="ok">Passed</span></summary><h3>Prompt</h3><pre>Number of primes below 50
+Reply with the final answer only, as a number or a fraction like 3/4, on the last line.</pre><h3>Model output</h3><pre>15</pre></details>
+</main><footer><p>Generated by vbench.report</p></footer></body></html>
