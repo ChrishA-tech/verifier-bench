@@ -9,6 +9,12 @@ The core benchmark calls no LLM: it measures the evaluation machinery. `model_ev
 
 Run: `python -m vbench.run` (about 90 s, writes `RESULTS.md` and `survivors.json`), then `pytest`.
 
+## Qwen2.5 7B evaluation · 13 December 2026
+
+Qwen passed **24/39 tasks (61.5%, 95% Wilson interval 45.9%–75.1%)** on one deterministic attempt per task. Code scored 18/19 and math scored 6/20. Reviewing two nonstandard math replies exposed a correct LaTeX fraction that the verifier rejected.
+
+[Read the study, stress tests and reproduction steps](research/qwen/) · [Inspect every response](research/qwen/responses.jsonl)
+
 ## Results (from `RESULTS.md`)
 - Reference solutions accepted by their own verifier: 19/19
 - Mutation test: 88/90 single-point mutants rejected (97.8%). The 2 survivors (`count_primes` loop bound, `binary_search` `<` vs `<=` after an equality check) are behaviourally equivalent mutants, not test gaps.
@@ -26,7 +32,7 @@ python -m vbench.model_eval --model qwen2.5:7b --attempts 3 --out runs/qwen.json
 python -m vbench.report runs/qwen.jsonl runs/qwen.html
 python -m vbench.a11y_check runs/qwen.html
 ```
-Every attempt is logged as one JSON record: prompt, raw output, extracted code or answer, verifier verdict, a failure-mode label (`no_code_block`, `syntax_error`, `runtime_error`, `timeout`, `wrong_answer`, `unparseable_answer`) and latency. The summary reports pass rates with 95% Wilson intervals, because 39 tasks give wide intervals. The harness is tested with scripted fake models (perfect, wrong, malformed, hanging); **no real-model results are included yet**.
+Every attempt is logged as one JSON record: prompt, raw output, extracted code or answer, verifier verdict, a failure-mode label (`no_code_block`, `syntax_error`, `runtime_error`, `timeout`, `wrong_answer`, `unparseable_answer`) and latency. The summary reports pass rates with 95% Wilson intervals, because 39 tasks give wide intervals. The harness is tested with scripted fake models (perfect, wrong, malformed, hanging); [Qwen responses and error analysis](research/qwen/) are available.
 
 ## Accessible report
 `vbench/report.py` renders runs as a self-contained HTML page: landmarks, one h1 and ordered headings, skip link, captioned tables with scoped headers, status written as text rather than colour alone, text contrast of at least 4.5:1, visible keyboard focus, native `<details>` for long outputs. `a11y_check.py` runs static checks (lang, title, headings, landmarks, tables, alt text, contrast maths). `a11y_axe.py` runs axe-core (WCAG 2.0/2.1/2.2 A and AA rules) in headless Chrome and a 320 px reflow check; on a sample report it found 0 violations across 30 passed rules and no horizontal scrolling. Automated tools find only part of the issues, so screen-reader testing is still needed.
