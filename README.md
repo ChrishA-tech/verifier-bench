@@ -9,6 +9,12 @@ The core benchmark calls no LLM: it measures the evaluation machinery. `model_ev
 
 Run: `python -m vbench.run` (about 90 s, writes `RESULTS.md` and `survivors.json`), then `pytest`.
 
+## Cross-model replication · 13 December 2026
+
+[Read the study](research/replication/) · [Compare all 39 tasks and Wilson intervals](research/replication/scores.md)
+
+Across 117 responses, Qwen2.5 7B passed 24/39, Llama 3.2 1B passed 21/39 and Qwen2.5 1.5B passed 18/39. The same math review rule flagged 10% of replies for each Qwen model and 95% for Llama. Inspection also exposed two correct Llama conclusions rejected by last-number extraction.
+
 ## Qwen2.5 7B evaluation · 13 December 2026
 
 Qwen passed **24/39 tasks (61.5%, 95% Wilson interval 45.9%–75.1%)** on one deterministic attempt per task. Code scored 18/19 and math scored 6/20. Reviewing two nonstandard math replies exposed a correct LaTeX fraction that the verifier rejected.
