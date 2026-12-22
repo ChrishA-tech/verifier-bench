@@ -17,7 +17,7 @@ Across 117 responses, Qwen2.5 7B passed 24/39, Llama 3.2 1B passed 21/39 and Qwe
 
 ## Qwen2.5 7B evaluation · 13 December 2026
 
-Qwen passed **24/39 tasks (61.5%, 95% Wilson interval 45.9%–75.1%)** on one deterministic attempt per task. Code scored 18/19 and math scored 6/20. Reviewing two nonstandard math replies exposed a correct LaTeX fraction that the verifier rejected.
+Qwen passed **24/39 tasks (61.5%, 95% Wilson interval 45.9%-75.1%)** on one deterministic attempt per task. Code scored 18/19 and math scored 6/20. Reviewing two nonstandard math replies exposed a correct LaTeX fraction that the verifier rejected.
 
 [Read the study, stress tests and reproduction steps](research/qwen/) · [Inspect every response](research/qwen/responses.jsonl)
 

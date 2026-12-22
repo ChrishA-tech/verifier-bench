@@ -8,18 +8,18 @@ Qwen passed 24 of 39 tasks under the original vbench rules. Reviewing the raw an
 
 | Tasks | Passed | Pass rate | 95% Wilson interval |
 |---|---:|---:|---:|
-| Code | 18/19 | 94.7% | 75.4%–99.1% |
-| Math | 6/20 | 30.0% | 14.5%–51.9% |
-| Overall | 24/39 | 61.5% | 45.9%–75.1% |
-| Excluding to_roman | 23/38 | 60.5% | 44.7%–74.4% |
+| Code | 18/19 | 94.7% | 75.4%-99.1% |
+| Math | 6/20 | 30.0% | 14.5%-51.9% |
+| Overall | 24/39 | 61.5% | 45.9%-75.1% |
+| Excluding to_roman | 23/38 | 60.5% | 44.7%-74.4% |
 
 The last row removes a previously flagged standard-library overlap. Overlap alone cannot establish training contamination. Each task contributes one binary verdict. Intervals use z = 1.96 and a binomial approximation. These hand-selected tasks differ in difficulty and may be dependent. The intervals cannot establish accuracy on a broader population or variation across seeds. Math prompts asked for a short answer, so this run cannot establish reasoning performance with a scratchpad.
 
 ## Error analysis
 
-- **Code** — The only failed task was word_freq_top. For input "b a c b a c" with k = 3, every word occurs twice. The comment promises alphabetical tie-breaking. Counter.most_common returns b, a, c in encounter order. The tests correctly require a, b, c. The regex also splits punctuation differently from the specified whitespace rule.
-- **Math** — All 14 failures were labelled wrong_answer. Reviewing all 20 outputs against the key identified 13 incorrect values and one extraction error. For example, the first 20 odd numbers sum to 20² = 400, while the model returned 200. On m06 the telescoping sum is 1 − 1/100. Qwen returned a displayed LaTeX fraction `\frac{99}{100}`. The last-number extractor read 100. On m18 it correctly read 6 from "x = 6".
-- **Sensitivity analysis** — Accepting m06 on mathematical content gives 7/20 in math (35.0%, 95% Wilson 18.1%–56.7%) and 25/39 overall (64.1%, 48.4%–77.3%). This post hoc review leaves the primary scores intact. There was no independent second reviewer.
+- **Code** - The only failed task was word_freq_top. For input "b a c b a c" with k = 3, every word occurs twice. The comment promises alphabetical tie-breaking. Counter.most_common returns b, a, c in encounter order. The tests correctly require a, b, c. The regex also splits punctuation differently from the specified whitespace rule.
+- **Math** - All 14 failures were labelled wrong_answer. Reviewing all 20 outputs against the key identified 13 incorrect values and one extraction error. For example, the first 20 odd numbers sum to 20² = 400, while the model returned 200. On m06 the telescoping sum is 1 − 1/100. Qwen returned a displayed LaTeX fraction `\frac{99}{100}`. The last-number extractor read 100. On m18 it correctly read 6 from "x = 6".
+- **Sensitivity analysis** - Accepting m06 on mathematical content gives 7/20 in math (35.0%, 95% Wilson 18.1%-56.7%) and 25/39 overall (64.1%, 48.4%-77.3%). This post hoc review leaves the primary scores intact. There was no independent second reviewer.
 
 ## Can selective review catch grading mistakes?
 
