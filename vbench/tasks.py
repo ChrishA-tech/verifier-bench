@@ -3,7 +3,7 @@ Tasks are original: written for this repo, not copied from a public benchmark.""
 from fractions import Fraction
 
 # ---- code tasks: reference solution + hidden test cases (args, expected) ----
-CODE = {
+CODE: dict[str, tuple[str, list]] = {
  "run_length_encode": ("def f(s):\n    out=[]\n    for ch in s:\n        if out and out[-1][0]==ch: out[-1][1]+=1\n        else: out.append([ch,1])\n    return ''.join(f'{c}{n}' for c,n in out)",
     [(("aaabcc",),"a3b1c2"),(("",),""),(("z",),"z1"),(("abab",),"a1b1a1b1")]),
  "second_largest_distinct": ("def f(xs):\n    u=sorted(set(xs))\n    return u[-2] if len(u)>1 else None",
@@ -45,7 +45,7 @@ CODE = {
 }
 
 # ---- math tasks: question, exact answer as Fraction ----
-MATH = {
+MATH: dict[str, tuple[str, Fraction]] = {
  "m01":("Sum of the first 20 positive odd numbers",Fraction(400)),
  "m02":("Number of divisors of 360",Fraction(24)),
  "m03":("Value of 7^100 mod 13",Fraction(9)),

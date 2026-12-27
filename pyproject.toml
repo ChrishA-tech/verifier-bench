@@ -34,6 +34,9 @@ ignore = ["B904", "B905", "S101", "S112", "S310"]
 "rl_velocity/*" = ["E"]
 "run_rl_velocity.py" = ["E"]
 "vbench/legacy.py" = ["S603"]
+"vbench/report.py" = ["E501", "E741"]
+"vbench/run.py" = ["E501"]
+"vbench/a11y_*.py" = ["E501", "E731", "E741"]
 
 [tool.ruff.format]
 exclude = ["vbench/tasks.py", "rl_velocity/*", "run_rl_velocity.py"]
@@ -42,3 +45,6 @@ exclude = ["vbench/tasks.py", "rl_velocity/*", "run_rl_velocity.py"]
 files = ["vbench/verifiers.py", "vbench/answers.py", "vbench/exploits.py", "vbench/legacy.py"]
 disallow_untyped_defs = true
 ignore_missing_imports = true
+
+[tool.coverage.run]
+omit = ["vbench/run.py", "vbench/a11y_axe.py"]  # run as commands: one scans the whole standard library, one needs Chrome

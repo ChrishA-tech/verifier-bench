@@ -29,7 +29,7 @@ def main(out="RESULTS.md"):
     json.dump([{"task": n, "mutant": m} for n, m in survivors], open("survivors.json", "w"), indent=1)
     # 3. math verifier: accepts equivalent forms, rejects near misses
     acc = rej = na = nr = 0
-    for k, (q, truth) in MATH.items():
+    for _, truth in MATH.values():
         forms = [str(truth), f"{truth.numerator * 2}/{truth.denominator * 2}"] + (
             [str(float(truth))] if Fraction(str(float(truth))) == truth else []
         )

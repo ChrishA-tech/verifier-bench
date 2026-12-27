@@ -1,0 +1,45 @@
+name: Fresh models
+# Asks open models that were not used to design the graders, then grades every reply with both versions.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [vbench/answers.py, vbench/verifiers.py, .github/workflows/fresh-models.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["gemma2:2b", "smollm2:1.7b", "granite3.1-dense:2b"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install Ollama and get the model
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors https://ollama.com/install.sh | sh
+          for i in $(seq 30); do curl -fs localhost:11434/api/version && break; sleep 1; done
+          for i in 1 2 3; do ollama pull "$MODEL" && break; sleep 10; done
+          ollama show "$MODEL"
+        env:
+          MODEL: ${{ matrix.model }}
+      - name: Ask all 39 questions, then grade twice
+        run: |
+          python -m vbench.model_eval --model "$MODEL" --out runs/replies.jsonl
+          python -m vbench.regrade runs/replies.jsonl --out runs/regrade.json
+          echo "REPLIES-BEGIN"; cat runs/replies.jsonl; echo "REPLIES-END"
+        env:
+          MODEL: ${{ matrix.model }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: replies-${{ strategy.job-index }}
+          path: runs/
