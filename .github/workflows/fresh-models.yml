@@ -5,7 +5,7 @@ on:
     inputs:
       models:
         description: JSON list of Ollama models
-        default: '["gemma2:2b", "smollm2:1.7b", "granite3.1-dense:2b"]'
+        default: '["falcon3:3b", "smollm2:1.7b", "granite3.1-dense:2b"]'
   push:
     branches: [main]
     paths: [vbench/answers.py, vbench/verifiers.py, .github/workflows/fresh-models.yml]
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ${{ fromJSON(inputs.models || '["gemma2:2b"]') }}
+        model: ${{ fromJSON(inputs.models || '["falcon3:3b", "smollm2:1.7b", "granite3.1-dense:2b"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -31,7 +31,8 @@ jobs:
       - name: Install Ollama and get the model
         run: |
           curl -fsSL --retry 5 --retry-all-errors https://ollama.com/install.sh | sh
-          curl -fs localhost:11434/api/version || nohup ollama serve > /tmp/ollama.log 2>&1 &
+          # Without a service manager the installer leaves the server stopped. If it is running, this exits at once.
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
           for i in $(seq 30); do curl -fs localhost:11434/api/version && break; sleep 1; done
           for i in 1 2 3; do ollama pull "$MODEL" && break; sleep 10; done
           ollama show "$MODEL"
@@ -48,6 +49,3 @@ jobs:
         with:
           name: replies-${{ strategy.job-index }}
           path: runs/
-      - name: Show the model server log
-        if: failure()
-        run: tail -40 /tmp/ollama.log
