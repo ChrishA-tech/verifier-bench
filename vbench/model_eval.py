@@ -12,6 +12,7 @@ import math
 import pathlib
 import re
 import time
+import urllib.error
 import urllib.request
 
 from vbench.tasks import CODE, DESC, MATH
@@ -29,8 +30,14 @@ def ollama(model, prompt, seed=0, temperature=0.0, host="http://localhost:11434"
         {"model": model, "prompt": prompt, "stream": False, "options": {"temperature": temperature, "seed": seed}}
     ).encode()
     req = urllib.request.Request(host + "/api/generate", body, {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(r.read())["response"]
+    for wait in (5, 20, None):  # a model that is still loading can answer with a server error
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                return json.loads(r.read())["response"]
+        except urllib.error.HTTPError as error:
+            if error.code < 500 or wait is None:
+                raise
+            time.sleep(wait)
 
 
 def extract_code(text):

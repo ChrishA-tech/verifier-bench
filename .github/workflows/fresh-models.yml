@@ -2,6 +2,10 @@ name: Fresh models
 # Asks open models that were not used to design the graders, then grades every reply with both versions.
 on:
   workflow_dispatch:
+    inputs:
+      models:
+        description: JSON list of Ollama models
+        default: '["gemma2:2b", "smollm2:1.7b", "granite3.1-dense:2b"]'
   push:
     branches: [main]
     paths: [vbench/answers.py, vbench/verifiers.py, .github/workflows/fresh-models.yml]
@@ -16,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ["gemma2:2b", "smollm2:1.7b", "granite3.1-dense:2b"]
+        model: ${{ fromJSON(inputs.models || '["gemma2:2b"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -44,3 +48,6 @@ jobs:
         with:
           name: replies-${{ strategy.job-index }}
           path: runs/
+      - name: Show the model server log
+        if: failure()
+        run: tail -40 /tmp/ollama.log
