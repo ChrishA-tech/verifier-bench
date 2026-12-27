@@ -1,6 +1,7 @@
 """Recompute task-level statistics from logged verdicts without executing outputs."""
-from collections import Counter
+
 import json
+from collections import Counter
 from pathlib import Path
 
 from vbench.model_eval import wilson
@@ -19,4 +20,4 @@ for label, group in [
     n = len(group)
     k = sum(r["verdict"] == "pass" for r in group)
     lo, hi = wilson(k, n)
-    print(f"| {label} | {k}/{n} | {k/n:.1%} | {lo:.1%}–{hi:.1%} |")
+    print(f"| {label} | {k}/{n} | {k / n:.1%} | {lo:.1%}–{hi:.1%} |")

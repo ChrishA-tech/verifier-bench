@@ -1,0 +1,44 @@
+[project]
+name = "vbench"
+version = "2.0.0"
+description = "Tests the graders behind model evaluations: can they be fooled, and are the tasks clean?"
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["vbench"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["B904", "B905", "S101", "S112", "S310"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B007", "B023"]
+"vbench/tasks.py" = ["E", "S104"]
+"rl_velocity/*" = ["E"]
+"run_rl_velocity.py" = ["E"]
+"vbench/legacy.py" = ["S603"]
+
+[tool.ruff.format]
+exclude = ["vbench/tasks.py", "rl_velocity/*", "run_rl_velocity.py"]
+
+[tool.mypy]
+files = ["vbench/verifiers.py", "vbench/answers.py", "vbench/exploits.py", "vbench/legacy.py"]
+disallow_untyped_defs = true
+ignore_missing_imports = true

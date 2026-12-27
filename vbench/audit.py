@@ -1,9 +1,10 @@
 """Read-only audit of the numeric grader. Never execute candidate code."""
-from collections import Counter
+
 import json
-from pathlib import Path
 import re
 import sys
+from collections import Counter
+from pathlib import Path
 
 from vbench.model_eval import extract_number
 from vbench.tasks import MATH

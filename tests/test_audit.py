@@ -1,4 +1,5 @@
 import pytest
+
 from vbench.audit import audit, policy
 from vbench.tasks import MATH
 
@@ -17,4 +18,4 @@ def test_review_volume():
     assert report["unflagged_errors"] == 0
     assert report["real_review"] == []
     with pytest.raises(ValueError):
-        audit(rows[:-1]+rows[:1])
+        audit(rows[:-1] + rows[:1])

@@ -30,8 +30,7 @@ class TestLearning(unittest.TestCase):
     def test_training_beats_random_on_heldout(self):
         result = train(Config(iterations=60))
         self.assertGreater(result["final_heldout_greedy_reward"], 0.9)
-        self.assertGreater(result["final_heldout_greedy_reward"],
-                           random_baseline() + 0.5)
+        self.assertGreater(result["final_heldout_greedy_reward"], random_baseline() + 0.5)
 
     def test_metrics_finite(self):
         result = train(Config(iterations=5))
@@ -51,8 +50,7 @@ class TestLearning(unittest.TestCase):
             train(Config(iterations=20), checkpoint_at=8, checkpoint_path=ckpt)
             resumed = train(Config(iterations=20), resume_from=ckpt)
             self.assertEqual(full["policy_W"], resumed["policy_W"])
-            self.assertEqual(full["final_heldout_greedy_reward"],
-                             resumed["final_heldout_greedy_reward"])
+            self.assertEqual(full["final_heldout_greedy_reward"], resumed["final_heldout_greedy_reward"])
 
 
 class TestParallel(unittest.TestCase):
@@ -103,6 +101,7 @@ class TestJaxStep(unittest.TestCase):
         except ImportError:
             self.skipTest("jax not installed in this environment")
         from rl_velocity.jax_step import jax_step_timing
+
         policy = Policy(seed=42)
         rng = np.random.default_rng(42)
         X, actions, rewards, _ = collect_rollouts(policy, make_tasks(256, 1000), rng)
@@ -118,6 +117,7 @@ class TestJaxStep(unittest.TestCase):
         except ImportError:
             self.skipTest("jax not installed in this environment")
         from rl_velocity.jax_step import jax_step_timing
+
         with self.assertRaises(ValueError):
             jax_step_timing(np.zeros((4, 3)), np.zeros(3, dtype=int), np.zeros(4))
 

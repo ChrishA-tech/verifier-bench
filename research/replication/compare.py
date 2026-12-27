@@ -1,7 +1,8 @@
 """Compare paired, single-attempt runs without executing generated code."""
+
+import json
 from collections import Counter
 from itertools import combinations
-import json
 from pathlib import Path
 
 from vbench.model_eval import CODE_PROMPT, MATH_PROMPT, wilson
@@ -23,9 +24,7 @@ def validate(rows):
     for r in rows:
         if r["attempt"] != 0 or (r["kind"], r["prompt"]) != PROMPTS[r["task"]]:
             raise ValueError(f"Protocol mismatch on {r['task']}")
-        if r["verdict"] not in ("pass", "fail") or (
-            (r["verdict"] == "pass") != (r["failure_mode"] == "pass")
-        ):
+        if r["verdict"] not in ("pass", "fail") or ((r["verdict"] == "pass") != (r["failure_mode"] == "pass")):
             raise ValueError(f"Inconsistent verdict on {r['task']}")
     return {r["task"]: r["failure_mode"] for r in rows}
 
@@ -34,18 +33,22 @@ def compare(runs):
     print("| Model | Set | Passed | Rate | 95% Wilson |")
     print("|---|---|---:|---:|---:|")
     for name, results in runs.items():
-        for kind, tasks in [("Code", CODE), ("Math", MATH), ("All", PROMPTS),
-                            ("Without to_roman", PROMPTS.keys() - {"to_roman"})]:
+        for kind, tasks in [
+            ("Code", CODE),
+            ("Math", MATH),
+            ("All", PROMPTS),
+            ("Without to_roman", PROMPTS.keys() - {"to_roman"}),
+        ]:
             k = sum(results[t] == "pass" for t in tasks)
             n = len(tasks)
             lo, hi = wilson(k, n)
-            print(f"| {name} | {kind} | {k}/{n} | {k/n:.1%} | {lo:.1%}–{hi:.1%} |")
+            print(f"| {name} | {kind} | {k}/{n} | {k / n:.1%} | {lo:.1%}–{hi:.1%} |")
     print("\n## Paired outcomes\n")
     print("| First | Second | First only passed | Second only passed | Both passed | Both failed |")
     print("|---|---|---:|---:|---:|---:|")
     for a, b in combinations(runs, 2):
         c = Counter((runs[a][t] == "pass", runs[b][t] == "pass") for t in PROMPTS)
-        print(f"| {a} | {b} | {c[True,False]} | {c[False,True]} | {c[True,True]} | {c[False,False]} |")
+        print(f"| {a} | {b} | {c[True, False]} | {c[False, True]} | {c[True, True]} | {c[False, False]} |")
     print("\n## Task verdicts\n")
     print("| Task | " + " | ".join(runs) + " |")
     print("|---|" + "---|" * len(runs))
@@ -54,5 +57,6 @@ def compare(runs):
 
 
 if __name__ == "__main__":
-    compare({name: validate([json.loads(line) for line in path.read_text().splitlines()])
-             for name, path in FILES.items()})
+    compare(
+        {name: validate([json.loads(line) for line in path.read_text().splitlines()]) for name, path in FILES.items()}
+    )

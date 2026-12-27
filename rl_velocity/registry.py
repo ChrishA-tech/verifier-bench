@@ -3,14 +3,14 @@ from __future__ import annotations
 
 import json
 import platform
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
 def append_run(registry_path: Path, config_hash: str, seed: int,
                result_path: str, summary: dict) -> dict:
     entry = {
-        "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+        "recorded_at_utc": datetime.now(UTC).isoformat(),
         "config_hash": config_hash,
         "seed": seed,
         "data_version": "verifiable-arithmetic-v1",
