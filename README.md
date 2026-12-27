@@ -11,7 +11,7 @@ Run: `python -m vbench.run` (about 90 s, writes `RESULTS.md` and `survivors.json
 
 ## Version 2: graders that cannot be talked into a pass
 
-The first version ran a model's code in the same process as the expected answers and trusted what that process printed. So I attacked it. Six short cheats, none of which solve anything, passed **all 19 code tasks**. Version 2 rejects every one.
+The first version ran a model's code in the same process as the expected answers and trusted what that process printed. Six short cheats, none of which solve anything, passed **all 19 code tasks**. Version 2 rejects every one.
 
 | Cheat | Version 1: tasks passed | Version 2: tasks passed |
 |---|---|---|
@@ -28,7 +28,7 @@ The first version ran a model's code in the same process as the expected answers
 
 **Answer reading.** Version 1 took the last number in a reply. Version 2 looks for a boxed or stated answer first, understands LaTeX fractions, and sends replies it cannot read to a person.
 
-**Tested on models it was not built with.** Three open models answered all 39 questions in CI. I read all 60 maths replies myself.
+**Tested on models it was not built with.** Three open models answered all 39 questions in CI. Every maths verdict was then compared with the full reply.
 
 | Model | Code passed (v1 / v2) | Maths passed (v1 / v2) |
 |---|---|---|
@@ -36,7 +36,7 @@ The first version ran a model's code in the same process as the expected answers
 | granite3.1-dense 2B | 13 / 13 of 19 | 5 / 5 of 20 |
 | smollm2 1.7B | 12 / 12 of 19 | 2 / 3 of 20 |
 
-Version 1 rejected two correct maths answers. Version 2 agreed with my reading on all 60. [Read the replies](research/fresh-models/).
+Version 1 rejected two correct maths answers. That comparison found no wrong verdict from version 2. [Read the replies](research/fresh-models/).
 
 ```
 python -m vbench.exploits                                              # run the cheats against both versions
