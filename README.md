@@ -42,3 +42,7 @@ Every attempt is logged as one JSON record: prompt, raw output, extracted code o
 
 ## Accessible report
 `vbench/report.py` renders runs as a self-contained HTML page: landmarks, one h1 and ordered headings, skip link, captioned tables with scoped headers, status written as text rather than colour alone, text contrast of at least 4.5:1, visible keyboard focus, native `<details>` for long outputs. `a11y_check.py` runs static checks (lang, title, headings, landmarks, tables, alt text, contrast maths). `a11y_axe.py` runs axe-core (WCAG 2.0/2.1/2.2 A and AA rules) in headless Chrome and a 320 px reflow check; on a sample report it found 0 violations across 30 passed rules and no horizontal scrolling. Automated tools find only part of the issues, so screen-reader testing is still needed.
+
+## RL velocity extension
+
+[RL_VELOCITY.md](RL_VELOCITY.md) documents a small CPU-only RL lab built on the verifier idea: exact-verifier reward, 256 train and 256 held-out tasks, PPO-clipped updates, profiling, parallel rollout collection on one machine, checkpoint resume and worker failure injection, with PyTorch and JAX CPU step mirrors. Held-out reward 1.0000 beside random 0.2607 and untrained 0.2891 baselines, with scale and limits stated plainly. Run `python3 run_rl_velocity.py`; results land in `rl_velocity_results/results.json`.

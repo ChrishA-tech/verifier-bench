@@ -1,0 +1,102 @@
+{
+  "scale_label": "CPU only, linear softmax policy, 4 task families, 256 train and 256 held-out verifiable tasks",
+  "hardware": "x86_64 Linux python 3.12.3",
+  "config": {
+    "seed": 42,
+    "train_seed": 1000,
+    "heldout_seed": 2000,
+    "n_train_tasks": 256,
+    "n_heldout_tasks": 256,
+    "iterations": 60,
+    "lr": 0.5,
+    "clip": 0.2,
+    "epochs": 4
+  },
+  "config_hash": "2884b1056a6262ea",
+  "random_baseline_heldout": 0.2607421875,
+  "untrained_greedy_heldout": 0.2890625,
+  "trained_greedy_heldout": 1.0,
+  "trained_greedy_train": 1.0,
+  "first_iteration": {
+    "mean_reward": 0.28125,
+    "kl_to_reference": 0.0012542629311464984,
+    "entropy": 1.3851057737635666,
+    "grad_norm": 0.1241306667723541,
+    "clip_fraction": 0.0,
+    "iteration": 0,
+    "heldout_greedy_reward": 1.0
+  },
+  "last_iteration": {
+    "mean_reward": 0.9765625,
+    "kl_to_reference": 1.1881339614972894,
+    "entropy": 0.20018720865815928,
+    "grad_norm": 0.019456499213416245,
+    "clip_fraction": 0.0,
+    "iteration": 59,
+    "heldout_greedy_reward": 1.0
+  },
+  "phase_seconds": {
+    "rollout": 0.20569192500011013,
+    "update": 0.05603107700005694,
+    "evaluate": 0.21691369999985
+  },
+  "steps_per_second": 32091.145404890936,
+  "parallel_scaling": [
+    {
+      "workers": 1,
+      "trajectories": 4000,
+      "total_reward": 4000.0,
+      "seconds": 0.0852675950000048,
+      "trajectories_per_second": 46911.13898544664,
+      "speedup_vs_1_worker": 1.0
+    },
+    {
+      "workers": 2,
+      "trajectories": 4000,
+      "total_reward": 4000.0,
+      "seconds": 0.06601529100009884,
+      "trajectories_per_second": 60592.0225360214,
+      "speedup_vs_1_worker": 1.2916340094581593
+    },
+    {
+      "workers": 4,
+      "trajectories": 4000,
+      "total_reward": 4000.0,
+      "seconds": 0.057706937000034486,
+      "trajectories_per_second": 69315.7566134139,
+      "speedup_vs_1_worker": 1.4775969655078702
+    }
+  ],
+  "profile_bottleneck": {
+    "n_tasks": 2000,
+    "repeats": 20,
+    "seed": 4000,
+    "times": {
+      "naive": {
+        "median_seconds": 0.02838630200000125,
+        "min_seconds": 0.02732753700001922
+      },
+      "fast": {
+        "median_seconds": 0.0009262104999834264,
+        "min_seconds": 0.0009081429999469037
+      }
+    },
+    "speedup_median": 30.647786869733388,
+    "cprofile_top": "\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n        1    0.000    0.000    0.046    0.046 rl_velocity/profile_bottleneck.py:20(naive_rollout)\n        1    0.000    0.000    0.046    0.046 {built-in method builtins.sum}\n     2001    0.002    0.000    0.046    0.000 rl_velocity/profile_bottleneck.py:21(<genexpr>)\n     2000    0.005    0.000    0.042    0.000 rl_velocity/policy.py:33(act_greedy)\n     2000    0.007    0.000    0.027    0.000 rl_velocity/policy.py:27(probs)\n\n"
+  },
+  "pytorch_step": {
+    "status": "not run - torch not installed in this environment"
+  },
+  "jax_step": {
+    "framework": "jax 0.12.2",
+    "device": "cpu:0",
+    "median_step_seconds": 0.0010590494999860312,
+    "final_loss": -0.0014954237267374992,
+    "repeats": 50,
+    "grad_check_analytic": -0.0023651123046875,
+    "grad_check_numeric": -0.0023646862246096134,
+    "grad_check_abs_error": 4.260800778865814e-07,
+    "vmap_copies": 8,
+    "vmap_losses_finite": true
+  }
+}
