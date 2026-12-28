@@ -3,7 +3,7 @@
 - Reference solutions accepted by their own verifier: 19/19
 - Code verifier mutation test: rejected 88/90 single-point mutants (97.8%); 2 survivors (some may be behaviourally equivalent; listed in `survivors.json` for review)
 - Math verifier accepted 59/59 equivalent correct forms and rejected 60/60 near-miss wrong answers
-- Contamination reference corpus: 12080 Python stdlib files, 15,620,605 distinct 8-grams
+- Contamination reference corpus: 26606 Python stdlib files, 26,792,928 distinct 8-grams
 - Flagged task ids: to_roman (67%)
 - Tasks flagged (>=50% of 8-grams found in corpus): 1/39; max overlap 67.3%
 - Planted-leak detection: flagged 4/4 stdlib functions inserted as fake tasks
