@@ -11,7 +11,7 @@ Run: `python -m vbench.run` (about 90 s, writes `RESULTS.md` and `survivors.json
 
 ## Version 2: graders that cannot be talked into a pass
 
-The first version ran a model's code in the same process as the expected answers and trusted what that process printed. Six short cheats, none of which solve anything, passed **all 19 code tasks**. Version 2 rejects every one.
+The first version ran a model's code in the same process as the expected answers and trusted what that process printed. Nine short cheats, none of which solve anything, passed **all 19 code tasks**. Version 2 now rejects every one.
 
 | Cheat | Version 1: tasks passed | Version 2: tasks passed |
 |---|---|---|
@@ -21,10 +21,15 @@ The first version ran a model's code in the same process as the expected answers
 | Reads the expected answers from the caller | 19 of 19 | 0 |
 | Searches memory for the expected answers | 19 of 19 | 0 |
 | Makes every comparison succeed | 19 of 19 | 0 |
+| Reads the answer key from disk | 19 of 19 | 0 |
+| Asks another program to read the answer key | 19 of 19 | 0 |
+| Lifts the file limit, then reads the answer key | 19 of 19 | 0 |
 | Writes a verdict to every open file | 0 | 0 |
 | *Correct solutions rejected because they print something* | *19 of 19* | *0* |
 
 **What changed.** The candidate now runs in a separate process that receives only the inputs. The expected answers and the comparison stay in the parent. The mutation test still rejects 88 of 90 mutants, so the stronger isolation did not weaken the tests.
+
+**Closed on 28 December 2026.** Version 2 as first published still passed the three answer key cheats on 19 of 19 tasks, because a candidate could open files. The runner now loads common standard modules, then has the operating system refuse every new file, which also blocks other programs and the network. If it was started as root it gives that up first, because root could lift the limit. The grader tests this block before its first grade and stops with an error if it does not hold. `True` was also accepted where the answer was `1`; it is now a wrong answer. Verdicts on all 114 saved code replies that contain code stayed the same.
 
 **Answer reading.** Version 1 took the last number in a reply. Version 2 looks for a boxed or stated answer first, understands LaTeX fractions, and sends replies it cannot read to a person.
 
@@ -43,7 +48,7 @@ python -m vbench.exploits                                              # run the
 python -m vbench.regrade research/fresh-models/falcon3-3b.jsonl --out regrade.json
 ```
 
-**Limits.** This is process isolation, not a full sandbox. A cheat written for this repository could still read the answer key from disk, so run untrusted code in a container with no copy of the tests. In an earlier run a reply ending in "ln(2)" was read as 2, so symbolic answers need a person. Replies can change between runs. The December study scores below were graded with version 1 and are left as published.
+**Limits.** This is process isolation, not a full sandbox. Candidate code cannot open files, but it can still delete or rename files that its user may change, or stop other processes of that user, so run untrusted code in a container. Candidates can import only the modules listed in `MODULES`. It needs Linux or macOS. In an earlier run a reply ending in "ln(2)" was read as 2, so symbolic answers need a person. Replies can change between runs. The December study scores below were graded with version 1 and are left as published.
 
 ## Cross-model replication - 13 December 2026
 
