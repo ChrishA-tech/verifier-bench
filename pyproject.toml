@@ -8,6 +8,7 @@ license = { text = "MIT" }
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10"]
+rl = ["numpy>=1.26,<3", "jax[cpu]>=0.4,<1"]
 
 [build-system]
 requires = ["setuptools>=68"]
